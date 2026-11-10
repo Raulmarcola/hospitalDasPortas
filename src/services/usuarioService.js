@@ -60,7 +60,7 @@ export const update = async (cpf, usuarioDados) =>{
         usuarioDados.senha = await bcrypt.hash(usuarioDados.senha, saltRounds)
     } //Tanto em create quanto em update, usamos o hash para criptografar a senha, mas no update nós transformamos a senha que o usuário informar, como para trocar a senha, em uma senha com hash
 
-    const resultado = await db.query('UPDATE usuario SET ? WHERE cpf = ?'[cpf, usuarioDados])
+    const resultado = await db.query('UPDATE usuario SET ? WHERE cpf = ?'[usuarioDados, cpf])
     return resultado.affectedRows > 0;
 };
 

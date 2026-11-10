@@ -32,13 +32,23 @@ export const findAll = async (idProduto, nomeProduto, tipo, descricao) =>{
     const [rows] = await db.query(sql, values);
 
     return rows;
-}
+};
 
 export const create = async (produtoDados) =>{
     const novoProduto ={
         ...produtoDados
     }
 
-    await db.query('SET INTO produto SET ?', produtoDados);
+    await db.query('INSERT INTO produto SET ?', produtoDados);
     return novoProduto;
+};
+
+export const update = async (produtoDados, idProduto) =>{
+    const [resultado] = await db.query(' UPDATE produto SET ? WHERE idProduto = ? ',[produtoDados, idProduto])
+    return resultado.affectedRows > 0;
+};
+
+export const remove = async (idProduto) =>{
+    const [resultado] = await db.query(' DELETE produto WHERE idProduto = ? ', idProduto)
+    return resultado.affectedRows > 0;
 }
