@@ -7,7 +7,7 @@ export const usuarioCreateSchema = Joi.object({
     // Declaração como atributos de um objeto
     cpf: Joi.string().required().length(11), // cpf é char(11), ou seja, tamanho fixo de 11 caracteres
     nome: Joi.string().required().max(100), // nome é um varchar(100), ou seja, tamanho variável de no máximo 100 caracteres
-    telefone: Joi.number().required(),
+    telefone: Joi.string().required().length(11),
     email: Joi.string().required().max(50), // varchar de tamanho 50
     endereco: Joi.string().required().max(100),
     bairro: Joi.string().allow('').max(50), // bairro não tem a regra NOT NULL, ou seja, não é obrigatório. Por isso allow(''), isto é, permita estar vazio
@@ -21,7 +21,7 @@ export const usuarioCreateSchema = Joi.object({
 export const usuarioUpdateSchema = Joi.object({
     // Nenhum dos atributos será required pois não é obriagatório alterar algum campo específico no update
     nome: Joi.string().max(100),
-    endereco: Joi.number(),
+    telefone: Joi.string().length(11),
     email: Joi.string().max(50),
     endereco: Joi.string().max(100),
     bairro: Joi.string().max(50),
@@ -52,11 +52,10 @@ export const adicionarUsuario = async (req, res) =>{
 
         res.status(201).json({message: 'Usuário adicionado com sucesso!', data: novoUsuario}) //Retornaremos um json com o texto
     }catch (error){
-        console.error('Erro ao adicionar usuário: ', error);
+        console.error(`Erro ao adicionar usuário: ${error}`);
         if (error.code === 'ER_DUP_Entry'){
             return res.status(409).json({error: 'CPF já adicionado'})
         }
-        console.error(`Erro ao adicionar usuário: ${error}`);
         res.status(500).json({error:"Erro ao adicionar usuário"});
     }
 };
